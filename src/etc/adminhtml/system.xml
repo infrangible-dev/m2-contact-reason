@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_contactreason" translate="label" type="text" sortOrder="1175" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Contact Reason</label>
+            <tab>infrangible</tab>
+            <resource>Infrangible_ContactReason::config_infrangible_contactreason</resource>
+            <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="reasons" translate="label comment" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Reasons</label>
+                    <comment>The contact form shows the reasons in this order. Separate several recipients with commas. Without recipients, the email goes to the general address of the contact form.</comment>
+                    <frontend_model>Infrangible\ContactReason\Block\Adminhtml\Form\Field\Reasons</frontend_model>
+                    <backend_model>Infrangible\ContactReason\Model\Config\Backend\Reasons</backend_model>
+                </field>
+                <field id="required" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Reason Required</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

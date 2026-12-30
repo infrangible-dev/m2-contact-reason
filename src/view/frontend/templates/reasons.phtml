@@ -1,0 +1,37 @@
+<?php
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+declare(strict_types=1);
+
+use Infrangible\ContactReason\ViewModel\Reasons;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+$viewModel = $block->getData('view_model');
+
+if (! $viewModel instanceof Reasons || $viewModel->getReasons() === []) {
+    return;
+}
+
+$isRequired = $viewModel->isRequired();
+?>
+<div class="field reason<?= $isRequired ? ' required' : '' ?>">
+    <label class="label" for="contact-reason"><span><?= $escaper->escapeHtml(__('Reason')) ?></span></label>
+    <div class="control">
+        <select name="reason_id" id="contact-reason"<?= $isRequired ? ' data-validate="{required:true}"' : '' ?>>
+            <option value=""><?= $escaper->escapeHtml(__('Please select a reason.')) ?></option>
+            <?php foreach ($viewModel->getReasons() as $reason): ?>
+                <option value="<?= $escaper->escapeHtmlAttr($reason->id) ?>"
+                    <?= $viewModel->isSelected($reason) ? 'selected="selected"' : '' ?>
+                ><?= $escaper->escapeHtml($reason->label) ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+</div>
