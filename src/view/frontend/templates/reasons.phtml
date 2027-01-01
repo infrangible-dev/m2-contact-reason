@@ -25,7 +25,8 @@ $isRequired = $viewModel->isRequired();
 <div class="field reason<?= $isRequired ? ' required' : '' ?>">
     <label class="label" for="contact-reason"><span><?= $escaper->escapeHtml(__('Reason')) ?></span></label>
     <div class="control">
-        <select name="reason_id" id="contact-reason"<?= $isRequired ? ' data-validate="{required:true}"' : '' ?>>
+        <select name="reason_id" id="contact-reason" class="form-select"
+            <?= $isRequired ? 'required data-validate="{required:true}"' : '' ?>>
             <option value=""><?= $escaper->escapeHtml(__('Please select a reason.')) ?></option>
             <?php foreach ($viewModel->getReasons() as $reason): ?>
                 <option value="<?= $escaper->escapeHtmlAttr($reason->id) ?>"

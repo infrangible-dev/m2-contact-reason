@@ -2,7 +2,7 @@
     "name": "infrangible/m2-contact-reason",
     "description": "Lets customers select a reason in the contact form, each with its own recipients and email template.",
     "type": "magento2-module",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "license": "MIT",
     "keywords": [
         "Magento",
